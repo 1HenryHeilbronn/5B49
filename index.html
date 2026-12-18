@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="5 B4 9">
+<meta name="theme-color" content="#0c0c0e">
+<title>5 B4 9</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230c0c0e'/%3E%3Ctext x='90' y='112' font-family='Helvetica,Arial' font-weight='800' font-size='58' fill='%23f5c451' text-anchor='middle'%3E5B49%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230c0c0e'/%3E%3Ctext x='90' y='112' font-family='Helvetica,Arial' font-weight='800' font-size='58' fill='%23f5c451' text-anchor='middle'%3E5B49%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:dark;--bg:#0c0c0e;--card:#16161a;--line:#26262c;--text:#f2f2f4;--muted:#8a8a94;
+    --gold:#f5c451;--gold-dim:rgba(245,196,81,.28);--green:#4cd387;--red:#ff6b6b}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 30px);max-width:480px;margin:0 auto;overflow-x:clip}
+  header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0}
+  h1 span{color:var(--gold)}
+  h2{font-size:18px;margin:0}
+  .date{color:var(--muted);font-size:14px;text-align:right;line-height:1.35}
+  .clock{color:var(--text);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+  .big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .big small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0}
+  .sub{font-size:13px;color:var(--muted);margin-top:6px}
+  .gold{color:var(--gold)}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
+  .bar{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+  .row{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px}
+  .status{font-size:13px;color:var(--muted)}
+  ul{list-style:none;margin:0 0 14px;padding:0}
+  li.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:16px;margin-bottom:8px;font-size:17px;cursor:pointer;user-select:none;transition:transform .1s}
+  li.item:active{transform:scale(.985)}
+  .tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #3a3a42;display:grid;place-items:center}
+  .tick svg{width:16px;height:16px;opacity:0}
+  li.done{background:rgba(245,196,81,.08);border-color:var(--gold-dim)}
+  li.done .tick{background:var(--gold);border-color:var(--gold)}
+  li.done .tick svg{opacity:1}
+  li.done .txt{color:var(--muted);text-decoration:line-through}
+  button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px;padding:0 20px;font-size:17px;font-weight:700;width:100%}
+  .primary{background:var(--gold);color:#0c0c0e}
+  .ghost{background:transparent;color:var(--muted);font-weight:500;font-size:15px;min-height:44px}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+  input{font:inherit;font-size:16px;width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+  .hero{text-align:center;padding:40px 10px 30px}
+  .hero .emoji{font-size:64px;line-height:1;margin-bottom:14px}
+  .hero h2{font-size:34px;letter-spacing:-.8px;line-height:1.1}
+  .hero p{color:var(--muted);font-size:16px;margin:12px 0 0}
+  .won h2{color:var(--gold)} .lost h2{color:var(--red)}
+  .note{color:var(--muted);font-size:13px;text-align:center;margin:10px 0}
+  .err{color:var(--red);font-size:14px;margin:4px 2px 10px;min-height:1em}
+  .hidden{display:none!important}
+  .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:18px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .p b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p span{font-size:13px;font-weight:700}
+  .p.w span{color:var(--gold)} .p.l span{color:var(--red)} .p.n span{color:var(--muted)}
+  .rank{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .rank:first-child{border-top:0}
+  .rank .pos{font-size:20px;font-weight:800;color:var(--muted)}
+  .rank.first .pos{color:var(--gold)}
+  .rank .nm{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .rank .sc{text-align:right;font-weight:800;font-size:18px}
+  .rank .sc small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  #chart{display:block;width:100%;height:130px;margin-top:10px}
+  .pot{display:flex;justify-content:space-between;align-items:baseline}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>5 <span>B4</span> 9</h1>
+  <div class="date"><div id="dateTxt"></div><div class="clock" id="clock"></div></div>
+</header>
+
+<section id="s-load"><div class="card note" id="loadMsg">Loading…</div></section>
+
+<!-- Sign in / create account -->
+<section id="s-auth" class="hidden">
+  <div class="card" style="margin-bottom:14px">
+    <h2 id="authTitle">Sign in</h2>
+    <p class="sub" style="font-size:15px" id="authSub">Use the email you gave whoever set this up.</p>
+  </div>
+  <form id="authForm">
+    <input id="aName" class="hidden" maxlength="30" placeholder="Your name (what your mates see)" autocomplete="nickname">
+    <input id="aEmail" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="aPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" minlength="6" required>
+    <div class="err" id="authErr"></div>
+    <button class="primary" type="submit" id="authGo">Sign in</button>
+    <button class="ghost" type="button" id="authSwap">First time? Create an account</button>
+    <button class="ghost" type="button" id="authReset">Forgot password</button>
+  </form>
+</section>
+
+<!-- Pick your 5 -->
+<section id="s-setup" class="hidden">
+  <div class="card" style="margin-bottom:14px">
+    <h2 id="setupTitle">Pick your 5</h2>
+    <p class="sub" style="font-size:15px">The 5 things you'll do every morning before 9. Only you will ever see this list.</p>
+  </div>
+  <form id="setupForm">
+    <input id="sName" maxlength="30" placeholder="Your name (what your mates see)" required>
+    <input id="i0" maxlength="60" placeholder="e.g. Wake up at 6am" required>
+    <input id="i1" maxlength="60" placeholder="e.g. Read 10 pages" required>
+    <input id="i2" maxlength="60" placeholder="e.g. 10 mins of quiet" required>
+    <input id="i3" maxlength="60" placeholder="e.g. Gym" required>
+    <input id="i4" maxlength="60" placeholder="e.g. Plan the day" required>
+    <div class="err" id="setupErr"></div>
+    <button class="primary" type="submit">Save</button>
+    <button class="ghost hidden" type="button" id="setupCancel">Cancel</button>
+  </form>
+</section>
+
+<!-- Before 9 -->
+<section id="s-tick" class="hidden">
+  <div class="stats">
+    <div class="card">
+      <div class="label">Mornings won</div>
+      <div class="big"><span id="tWon">0</span><small>/365</small></div>
+      <div class="bar"><i id="tBar" style="width:0"></i></div>
+      <div class="sub" id="tStreak">Streak 0</div>
+    </div>
+    <div class="card">
+      <div class="label">Compound</div>
+      <div class="big gold" id="tMult">1.00×</div>
+      <div class="sub" id="tPct"></div>
+    </div>
+  </div>
+  <div class="row"><h2>This morning</h2><div class="status" id="tCount">0/5</div></div>
+  <ul id="list"></ul>
+  <div class="err" id="tickErr"></div>
+  <p class="note">Ticks lock at 9:00. Results at 9:05.</p>
+  <button class="ghost" id="editBtn">Edit my 5</button>
+</section>
+
+<!-- 9:00 to 9:05 -->
+<section id="s-locked" class="hidden">
+  <div class="hero"><div class="emoji">🔒</div><h2>Ticks are locked</h2><p id="lockMsg">Results at 9:05</p></div>
+</section>
+
+<!-- After 9:05 -->
+<section id="s-result" class="hidden">
+  <div class="hero" id="resHero"><div class="emoji" id="resEmoji"></div><h2 id="resTitle"></h2><p id="resSub"></p></div>
+  <div class="stats">
+    <div class="card"><div class="label">Mornings won</div><div class="big"><span id="rWon">0</span><small>/365</small></div><div class="sub" id="rStreak"></div></div>
+    <div class="card"><div class="label">Compound</div><div class="big gold" id="rMult">1.00×</div><div class="sub" id="rPot"></div></div>
+  </div>
+  <button class="primary" id="compareBtn">Compare results</button>
+</section>
+
+<!-- Compare -->
+<section id="s-compare" class="hidden">
+  <div class="row"><h2>This morning</h2><div class="status" id="cDate"></div></div>
+  <div class="today" id="cToday"></div>
+  <div class="row"><h2>Rankings</h2><div class="status" id="cNote"></div></div>
+  <div class="card" style="margin-bottom:14px" id="cRanks"></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="label">1% better, day by day</div>
+    <svg id="chart" viewBox="0 0 300 130" preserveAspectRatio="none"></svg>
+    <div class="sub" id="cLegend"></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="pot"><div class="label" style="margin:0">The pot</div><div class="big gold" id="cPot">£0</div></div>
+    <div class="sub" id="cPotSplit"></div>
+  </div>
+  <button class="ghost" id="backBtn">Back</button>
+</section>
+
+<div class="note" style="margin-top:26px;color:#55555e">Win the morning, win the day.</div>
+<div style="text-align:center"><button class="ghost hidden" id="signOutBtn" style="width:auto;font-size:13px">Sign out</button></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ======================================================================
+// PASTE YOUR FIREBASE SETTINGS HERE (step 5 of the setup guide)
+// Replace everything between the curly brackets with what Firebase gives you.
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+// ======================================================================
+
+const START = 2027, YEAR_DAYS = 365, FINE = 5;
+const LOCK = 9*60, REVEAL = 9*60+5;
+const COLOURS = ["#f5c451","#4fd1c5","#ff7a6b","#a99cff","#7ad36b","#ff9ad5"];
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const keyOf = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+
+const now = () => new Date();
+const mins = () => { const n = now(); return n.getHours()*60 + n.getMinutes(); };
+const phase = () => mins() < LOCK ? "open" : mins() < REVEAL ? "locked" : "reveal";
+const todayKey = () => keyOf(now());
+const dayIdx = () => { const n = now(); return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate()) - new Date(START,0,1))/864e5); };
+
+let auth, db, me = null;
+let settings = null, myName = "", ticks = [false,false,false,false,false];
+let players = {};      // uid -> {name, joined}
+let results = {};      // uid -> {date: won}
+let view = "main", editing = false, signUpMode = false;
+const tried = new Set();
+
+function show(id){
+  for (const s of ["s-load","s-auth","s-setup","s-tick","s-locked","s-result","s-compare"]) $(s).classList.toggle("hidden", s !== id);
+}
+
+function header(){
+  $("dateTxt").textContent = now().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  const p = phase(), m = mins();
+  let t;
+  if (p === "open"){ const left = LOCK - m; t = (left >= 60 ? Math.floor(left/60)+"h " : "") + (left%60) + "m till 9"; }
+  else if (p === "locked") t = "Results at 9:05";
+  else t = dayIdx() < 0 ? "Starts 1 Jan " + START : "Day " + (dayIdx()+1);
+  $("clock").textContent = t;
+}
+
+// Stats over 2027, up to yesterday, plus today once ticks have locked
+function stats(won, includeToday){
+  won = won || {};
+  const last = Math.min(dayIdx() - (includeToday ? 0 : 1), YEAR_DAYS-1);
+  let wins = 0, lost = 0, run = 0; const series = [];
+  for (let i = 0; i <= last; i++){
+    const k = keyOf(new Date(START,0,1+i));
+    if (won[k] === true){ wins++; run++; } else { lost++; run = 0; }
+    series.push(Math.pow(1.01, wins));
+  }
+  return { wins, lost, streak: run, mult: Math.pow(1.01, wins), series };
+}
+const myWon = () => {
+  const w = { ...(results[me] || {}) };
+  if (phase() !== "open") w[todayKey()] = ticks.every(Boolean);   // my own result is known locally
+  return w;
+};
+const nameOf = id => id === me ? "You" : ((players[id] && players[id].name) || "Someone");
+
+function render(){
+  header();
+  if (!me) return;
+  if (!settings || editing) return renderSetup();
+  if (view === "compare" && phase() === "reveal") return renderCompare();
+  view = "main";
+  const p = phase();
+  if (p === "open") renderTick();
+  else if (p === "locked"){ const l = REVEAL - mins(); $("lockMsg").textContent = "Results at 9:05, in " + l + (l === 1 ? " minute" : " minutes"); show("s-locked"); }
+  else { publishResults(); renderResult(); }
+}
+
+function renderSetup(){
+  $("setupTitle").textContent = settings ? "Edit your 5" : "Pick your 5";
+  $("setupCancel").classList.toggle("hidden", !settings);
+  if (!$("sName").value) $("sName").value = myName;
+  show("s-setup");
+}
+
+function renderTick(){
+  const s = stats(myWon(), false), pre = dayIdx() < 0;
+  $("tWon").textContent = s.wins;
+  $("tBar").style.width = (s.wins/YEAR_DAYS*100) + "%";
+  $("tStreak").textContent = "Streak " + s.streak;
+  $("tMult").textContent = s.mult.toFixed(2) + "×";
+  $("tPct").textContent = pre ? "Starts 1 Jan " + START : Math.round((s.mult-1)*100) + "% better than 1 Jan";
+  const list = $("list"); list.innerHTML = "";
+  settings.items.forEach((t,i) => {
+    const li = document.createElement("li");
+    li.className = "item" + (ticks[i] ? " done" : "");
+    li.innerHTML = '<div class="tick">' + CHECK + '</div><div class="txt">' + esc(t) + '</div>';
+    li.onclick = () => toggle(i);
+    list.appendChild(li);
+  });
+  const c = ticks.filter(Boolean).length;
+  $("tCount").textContent = c === 5 ? "All 5 done" : c + "/5";
+  show("s-tick");
+}
+
+function renderResult(){
+  const won = ticks.every(Boolean), pre = dayIdx() < 0, s = stats(myWon(), true);
+  $("resHero").className = "hero " + (won ? "won" : "lost");
+  $("resEmoji").textContent = won ? "🏆" : "☕️";
+  $("resTitle").textContent = won ? "You won your morning" : "You lost your morning";
+  const c = ticks.filter(Boolean).length;
+  $("resSub").textContent = pre ? "Trial run, this one doesn't count. The real thing starts 1 Jan."
+    : won ? "All 5 done before 9. Nice work." : c + " out of 5 done, so £" + FINE + " goes in the pot.";
+  $("rWon").textContent = s.wins;
+  $("rStreak").textContent = "Streak " + s.streak;
+  $("rMult").textContent = s.mult.toFixed(2) + "×";
+  $("rPot").textContent = "You've put £" + (s.lost*FINE) + " in";
+  show("s-result");
+}
+
+function wonFor(id){ return id === me ? myWon() : (results[id] || {}); }
+function ranking(includeToday){
+  return Object.keys(players).map(id => ({ id, ...stats(wonFor(id), includeToday) }))
+    .sort((a,b) => b.wins - a.wins || b.streak - a.streak || nameOf(a.id).localeCompare(nameOf(b.id)));
+}
+
+function renderCompare(){
+  const k = todayKey(), pre = dayIdx() < 0;
+  $("cDate").textContent = now().toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const ids = Object.keys(players).sort((a,b) => a === me ? -1 : b === me ? 1 : nameOf(a).localeCompare(nameOf(b)));
+  $("cToday").innerHTML = ids.map(id => {
+    const w = wonFor(id)[k];
+    const cls = w === true ? "w" : w === false ? "l" : "n";
+    const txt = w === true ? "Won" : w === false ? "Lost" : "Checking…";
+    return '<div class="p ' + cls + '"><b>' + esc(nameOf(id)) + '</b><span>' + txt + '</span></div>';
+  }).join("");
+
+  const nowR = ranking(true), prevR = ranking(false);
+  const prevPos = {}; prevR.forEach((r,i) => prevPos[r.id] = i);
+  const colour = {}; ids.forEach((id,i) => colour[id] = COLOURS[i % COLOURS.length]);
+  $("cNote").textContent = pre ? "Counts from 1 Jan" : "";
+  $("cRanks").innerHTML = nowR.map((r,i) => {
+    const mv = prevPos[r.id] - i, lead = i === 0 && r.wins > 0;
+    const arrow = pre || mv === 0 ? "" : mv > 0 ? ' <span class="up">▲' + mv + '</span>' : ' <span class="down">▼' + (-mv) + '</span>';
+    return '<div class="rank' + (lead ? " first" : "") + '"><div class="pos">' + (i+1) + '</div>' +
+      '<div><div class="nm"><span class="dot" style="background:' + colour[r.id] + '"></span>' + esc(nameOf(r.id)) + (lead ? " 👑" : "") + arrow + '</div>' +
+      '<div class="meta">Streak ' + r.streak + ' · ' + r.mult.toFixed(2) + '×</div></div>' +
+      '<div class="sc">' + r.wins + '<small>won</small></div></div>';
+  }).join("");
+
+  const W = 300, H = 130, top = Math.max(1.05, ...nowR.map(r => r.mult));
+  const x = i => i/(YEAR_DAYS-1)*W, y = v => H-4-((v-1)/(top-1))*(H-10);
+  $("chart").innerHTML = nowR.map(r => {
+    if (!r.series.length) return "";
+    const d = r.series.map((v,i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    return '<path d="' + d + '" fill="none" stroke="' + colour[r.id] + '" stroke-width="' + (r.id === me ? 3 : 2) + '" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  }).join("") || '<text x="150" y="70" fill="#8a8a94" font-size="11" text-anchor="middle">Lines start on 1 Jan</text>';
+  $("cLegend").innerHTML = nowR.map(r => '<span style="margin-right:12px"><span class="dot" style="background:' + colour[r.id] + '"></span>' + esc(nameOf(r.id)) + '</span>').join("");
+
+  const total = nowR.reduce((s,r) => s + r.lost*FINE, 0);
+  $("cPot").textContent = "£" + total;
+  $("cPotSplit").textContent = nowR.map(r => nameOf(r.id) + " £" + (r.lost*FINE)).join(" · ");
+  show("s-compare");
+}
+
+// After 9:05, write each person's result for any day not yet on the board.
+// The database checks every result against that person's private ticks, so nobody can fake one.
+let publishing = false;
+async function publishResults(){
+  if (publishing || phase() !== "reveal") return;
+  publishing = true;
+  try {
+    const today = todayKey();
+    for (const uid of Object.keys(players)){
+      const joined = players[uid].joined || today;
+      let d = dayIdx() < 0 ? new Date(now().getFullYear(), now().getMonth(), now().getDate())
+                           : new Date(Math.max(new Date(START,0,1), new Date(joined + "T00:00:00")));
+      while (keyOf(d) <= today){
+        const k = keyOf(d), id = uid + "_" + k;
+        if (!(results[uid] && k in results[uid]) && !tried.has(id)){
+          tried.add(id);
+          // Try the likely answer first. The database only accepts the true one.
+          const first = uid === me && k === today ? ticks.every(Boolean) : true;
+          for (const won of [first, !first]){
+            try { await setDoc(doc(db, "results", id), { uid, date: k, won }); break; } catch(e){}
+          }
+        }
+        d = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+      }
+    }
+  } finally { publishing = false; }
+}
+
+let saving = Promise.resolve();
+function toggle(i){
+  if (phase() !== "open") return render();
+  ticks[i] = !ticks[i];
+  if (navigator.vibrate) navigator.vibrate(ticks.every(Boolean) ? [30,40,30] : 15);
+  $("tickErr").textContent = "";
+  render();
+  const k = todayKey(), t = ticks.slice();
+  saving = saving.then(() => setDoc(doc(db, "users", me, "days", k), { t }))
+    .catch(() => { $("tickErr").textContent = "That didn't save. Ticks are locked after 9, or check your signal."; });
+}
+
+// ---------- Sign in ----------
+function authMode(up){
+  signUpMode = up;
+  $("authTitle").textContent = up ? "Create your account" : "Sign in";
+  $("aName").classList.toggle("hidden", !up);
+  $("aName").required = up;
+  $("authGo").textContent = up ? "Create account" : "Sign in";
+  $("authSwap").textContent = up ? "Already got an account? Sign in" : "First time? Create an account";
+  $("aPass").autocomplete = up ? "new-password" : "current-password";
+  $("authErr").textContent = "";
+}
+const friendly = e => {
+  const c = (e && e.code) || "";
+  if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Email or password not right.";
+  if (c.includes("email-already-in-use")) return "That email already has an account. Sign in instead.";
+  if (c.includes("weak-password")) return "Password needs at least 6 characters.";
+  if (c.includes("invalid-email")) return "That email doesn't look right.";
+  if (c.includes("network")) return "No connection. Try again.";
+  return "Something went wrong. Try again.";
+};
+$("authSwap").onclick = () => authMode(!signUpMode);
+$("authReset").onclick = async () => {
+  const email = $("aEmail").value.trim();
+  if (!email){ $("authErr").textContent = "Type your email first, then tap Forgot password."; return; }
+  try { await sendPasswordResetEmail(auth, email); $("authErr").textContent = "Reset email sent. Check your inbox."; }
+  catch(e){ $("authErr").textContent = friendly(e); }
+};
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim(), pass = $("aPass").value;
+  $("authErr").textContent = "";
+  try {
+    if (signUpMode){ myName = $("aName").value.trim(); await createUserWithEmailAndPassword(auth, email, pass); }
+    else await signInWithEmailAndPassword(auth, email, pass);
+  } catch(err){ $("authErr").textContent = friendly(err); }
+});
+$("signOutBtn").onclick = () => signOut(auth);
+
+// ---------- Setup ----------
+$("setupForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("sName").value.trim();
+  const items = [0,1,2,3,4].map(i => $("i"+i).value.trim());
+  if (!name || items.some(x => !x)) return;
+  $("setupErr").textContent = "";
+  try {
+    await setDoc(doc(db, "users", me, "private", "settings"), { items });
+    const joined = (players[me] && players[me].joined) || todayKey();
+    await setDoc(doc(db, "players", me), { name, joined });
+    players[me] = { name, joined };
+    settings = { items }; myName = name; editing = false; render();
+  } catch(err){
+    $("setupErr").textContent = err && err.code === "permission-denied"
+      ? "Your email isn't on the list yet. Ask whoever set this up to add it." : "Couldn't save. Try again.";
+  }
+});
+$("setupCancel").onclick = () => { editing = false; render(); };
+$("editBtn").onclick = () => { settings.items.forEach((t,i) => $("i"+i).value = t); $("sName").value = myName; editing = true; render(); };
+$("compareBtn").onclick = () => { view = "compare"; render(); scrollTo(0,0); };
+$("backBtn").onclick = () => { view = "main"; render(); scrollTo(0,0); };
+
+// ---------- Start ----------
+let unsubs = [];
+async function startFor(user){
+  unsubs.forEach(u => u()); unsubs = [];
+  me = user.uid; settings = null; ticks = [false,false,false,false,false]; players = {}; results = {}; tried.clear();
+  $("loadMsg").textContent = "Loading your morning…"; show("s-load");
+  try {
+    const [sSnap, tSnap, pSnap] = await Promise.all([
+      getDoc(doc(db, "users", me, "private", "settings")),
+      getDoc(doc(db, "users", me, "days", todayKey())),
+      getDoc(doc(db, "players", me))
+    ]);
+    if (sSnap.exists() && Array.isArray(sSnap.data().items)) settings = { items: sSnap.data().items.slice(0,5).map(String) };
+    if (tSnap.exists() && Array.isArray(tSnap.data().t)) ticks = [0,1,2,3,4].map(i => tSnap.data().t[i] === true);
+    if (pSnap.exists()){ myName = String(pSnap.data().name || ""); players[me] = pSnap.data(); }
+    if (!pSnap.exists()) settings = null;   // need a name too
+    unsubs.push(onSnapshot(collection(db, "players"), snap => {
+      const next = {};
+      snap.forEach(d => { const v = d.data(); next[d.id] = { name: String(v.name || ""), joined: String(v.joined || "") }; });
+      players = next; render();
+    }));
+    unsubs.push(onSnapshot(collection(db, "results"), snap => {
+      const next = {};
+      snap.forEach(d => { const v = d.data(); if (typeof v.uid === "string" && typeof v.date === "string"){ (next[v.uid] = next[v.uid] || {})[v.date] = v.won === true; } });
+      results = next; render();
+    }));
+    $("signOutBtn").classList.remove("hidden");
+    render();
+  } catch(err){
+    $("loadMsg").textContent = err && err.code === "permission-denied"
+      ? "Your email isn't on the list yet. Ask whoever set this up to add it, then reopen the app."
+      : "Couldn't load. Check your signal and reopen the app.";
+    $("signOutBtn").classList.remove("hidden");
+  }
+}
+
+header();
+if (firebaseConfig.apiKey === "PASTE_HERE"){
+  $("loadMsg").textContent = "Nearly there. The Firebase settings haven't been pasted into this file yet (step 5 of the guide).";
+} else {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app); db = getFirestore(app);
+  onAuthStateChanged(auth, user => {
+    if (user) startFor(user);
+    else { unsubs.forEach(u => u()); unsubs = []; me = null; $("signOutBtn").classList.add("hidden"); authMode(false); show("s-auth"); }
+  });
+}
+
+let lastDay = todayKey();
+setInterval(() => {
+  if (todayKey() !== lastDay){ lastDay = todayKey(); ticks = [false,false,false,false,false]; view = "main"; }
+  render();
+}, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+</script>
+</body>
+</html>
